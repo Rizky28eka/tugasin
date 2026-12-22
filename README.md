@@ -1,25 +1,87 @@
-### Flutter Libraries Utilized
+<div align="right">
 
-Here are the Flutter libraries that are utilized in this project:
+**English** · [Bahasa Indonesia](README.id.md)
 
-- **equatable:** Equatable is a library that simplifies the creation of classes that can be easily compared based on their properties. This library is valuable for optimizing your app's performance by preventing unnecessary state updates.
+</div>
 
-- **flex_color_scheme:** Flex Color Scheme is a library that enables you to create attractive and flexible color schemes for your app. You can use this library to customize the primary, secondary, and surface colors of your app, as well as the app bar, background, scaffold, and theme modes.
+# Tugasin: task list with Riverpod and SQLite
 
-- **flutter_riverpod:** Flutter Riverpod is a provider-based state management solution for Flutter. You can utilize this library to access and update your app's state from any location in your widget tree without requiring context or boilerplate code.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
+[![Riverpod](https://img.shields.io/badge/Riverpod-0B7285?style=flat-square)](#tech-stack)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](#tech-stack)
 
-- **font_awesome_flutter:** Font Awesome Flutter is a library that provides icons from Font Awesome, a popular icon collection suitable for various purposes. You can effortlessly integrate these icons into your app and adjust their color, size, and rotation.
+Tugasin is a to-do app that stores tasks in SQLite. Tasks have a title, category, date, time and notes, appear by date on the home screen and can be marked complete or deleted.
 
-- **gap:** Gap is a library that offers a straightforward widget for creating spaces between adjacent widgets. You can utilize this widget to insert gaps in rows, columns, grids, lists, and more.
+**Product form:** a mobile app for Android and iOS that works offline. It is a learning project.
 
-- **go_router:** Go Router is a Flutter router that supports navigation based on URLs, parameters, page transitions, and nested routing. This library also provides features such as deep linking, redirection, and guarding.
+## Table of contents
 
-- **google_fonts:** Google Fonts is a library that allows you to use fonts from Google Fonts, a free service offering hundreds of high-quality fonts. You can dynamically download and apply these fonts without needing to include font assets in your app.
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
 
-- **intl:** Intl is a library that provides internationalization and localization capabilities, including message translation, plurals and genders, date/number formatting and parsing, and bidirectional text support.
+## Background
 
-- **path:** Path is a library that offers common operations for manipulating paths on different platforms. You can use this library to join, split, normalize, compare, and manipulate paths.
+This project practises a layered Flutter app, with a data source, repository and Riverpod providers, on top of a simple to-do domain. go_router handles navigation and flex_color_scheme the theme.
 
-- **sqflite:** Sqflite is a library that serves as a SQLite plugin for Flutter, supporting iOS, Android, macOS, Linux, and Windows. You can employ this library to create and access local SQLite databases in your app.
+## Features
 
-[Instagram Posted](https://www.instagram.com/p/CzGtpW4yaCd/)
+**Tasks**
+- Create a task with title, category, date, time and notes.
+- Home screen grouped by the selected date.
+- Mark a task complete or delete it, with confirmation.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["User"] --> S["Flutter screens<br/>go_router"]
+    S --> P["Riverpod providers"]
+    P --> R["Task repository"]
+    R --> Q[("SQLite on the phone")]
+```
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `>=3.0.2 <4.0.0`) |
+| State management | Riverpod |
+| Navigation | go_router |
+| On-device storage | sqflite (SQLite) |
+| Data models | Equatable |
+| Interface | flex_color_scheme, Google Fonts, intl |
+
+## Testing
+
+No project tests yet.
+
+## Status
+
+A learning project that works offline. There are no reminders or sync.
+
+## Getting started
+
+### Requirements
+
+- Flutter 3.10 or a later 3.x release (Dart SDK `>=3.0.2 <4.0.0`)
+
+### Run
+
+```bash
+git clone https://github.com/Rizky28eka/tugasin.git
+cd tugasin
+flutter pub get
+flutter run
+```
+
+## Author
+
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
